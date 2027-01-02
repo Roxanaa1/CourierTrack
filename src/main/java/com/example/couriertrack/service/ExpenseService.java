@@ -10,6 +10,7 @@ import com.example.couriertrack.exception.BadRequestException;
 import com.example.couriertrack.exception.ResourceNotFoundException;
 import com.example.couriertrack.mapper.ExpenseMapper;
 import com.example.couriertrack.repository.ExpenseRepository;
+import com.example.couriertrack.enums.ExpenseType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -111,7 +112,8 @@ public class ExpenseService {
         );
 
         Platform platform = resolvePlatform(
-                request.getPlatformId()
+                request.getPlatformId(),
+                userId
         );
 
         Expense expense = expenseMapper.toEntity(
@@ -140,9 +142,21 @@ public class ExpenseService {
                 userId
         );
 
-        Platform platform = resolvePlatform(
-                request.getPlatformId()
-        );
+        Platform platform;
+
+        if (expense.getPlatform() != null
+                && expense.getPlatform().getId()
+                .equals(request.getPlatformId())) {
+
+            platform = expense.getPlatform();
+
+        } else {
+
+            platform = resolvePlatform(
+                    request.getPlatformId(),
+                    userId
+            );
+        }
 
         expenseMapper.updateEntity(
                 expense,
@@ -193,12 +207,30 @@ public class ExpenseService {
         );
     }
 
-    private Platform resolvePlatform(Long platformId) {
+    private Platform resolvePlatform(
+            Long platformId,
+            Long userId
+    ) {
 
         if (platformId == null) {
             return null;
         }
 
-        return platformService.findPlatformById(platformId);
+        return platformService.findActiveUserPlatform(
+                platformId,
+                userId
+        );
+    }
+
+    public List<ExpenseResponse> getExpensesByType(
+            Long userId,
+            ExpenseType type
+    ) {
+
+        return expenseRepository
+                .findAllByUserIdAndType(userId, type)
+                .stream()
+                .map(expenseMapper::toResponse)
+                .toList();
     }
 }

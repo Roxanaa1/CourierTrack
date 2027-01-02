@@ -34,4 +34,6 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
             Long userId,
             ExpenseType type
     );
+
+    void deleteAllByUserId(Long userId);
 }

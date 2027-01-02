@@ -17,6 +17,7 @@ import com.example.couriertrack.repository.UserPlatformRepository;
 import com.example.couriertrack.repository.VehicleRepository;
 import com.example.couriertrack.repository.WorkSessionRepository;
 import com.example.couriertrack.repository.IncomeRepository;
+import com.example.couriertrack.repository.ExpenseRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,6 +38,7 @@ public class UserService {
     private final VehicleRepository vehicleRepository;
     private final WorkSessionRepository workSessionRepository;
     private final IncomeRepository incomeRepository;
+    private final ExpenseRepository expenseRepository;
 
     public User findUserById(Long id) {
 
@@ -187,6 +189,9 @@ public class UserService {
 
         workSessionRepository.deleteAllByUserId(userId);
         workSessionRepository.flush();
+
+        expenseRepository.deleteAllByUserId(userId);
+        expenseRepository.flush();
 
         vehicleRepository.deleteAllByUserId(userId);
         vehicleRepository.flush();
