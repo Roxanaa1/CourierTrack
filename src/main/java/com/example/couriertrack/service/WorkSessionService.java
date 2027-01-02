@@ -124,8 +124,9 @@ public class WorkSessionService {
 
         Platform platform = request.getPlatformId() == null
                 ? null
-                : platformService.findActivePlatformById(
-                request.getPlatformId()
+                : platformService.findActiveUserPlatform(
+                request.getPlatformId(),
+                userId
         );
 
         WorkSession session = workSessionMapper.toEntity(

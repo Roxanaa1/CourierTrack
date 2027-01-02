@@ -29,4 +29,6 @@ public interface IncomeRepository extends JpaRepository<Income, Long> {
             Long userId,
             IncomeType type
     );
+
+    void deleteAllByUserId(Long userId);
 }

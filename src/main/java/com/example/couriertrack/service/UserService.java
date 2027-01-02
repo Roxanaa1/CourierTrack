@@ -15,6 +15,8 @@ import com.example.couriertrack.dto.user.DeleteAccountRequest;
 import com.example.couriertrack.repository.EmailVerificationTokenRepository;
 import com.example.couriertrack.repository.UserPlatformRepository;
 import com.example.couriertrack.repository.VehicleRepository;
+import com.example.couriertrack.repository.WorkSessionRepository;
+import com.example.couriertrack.repository.IncomeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,6 +35,8 @@ public class UserService {
     private final EmailVerificationTokenRepository emailVerificationTokenRepository;
     private final UserPlatformRepository userPlatformRepository;
     private final VehicleRepository vehicleRepository;
+    private final WorkSessionRepository workSessionRepository;
+    private final IncomeRepository incomeRepository;
 
     public User findUserById(Long id) {
 
@@ -181,8 +185,14 @@ public class UserService {
         userPlatformRepository.deleteAllByUserId(userId);
         userPlatformRepository.flush();
 
+        workSessionRepository.deleteAllByUserId(userId);
+        workSessionRepository.flush();
+
         vehicleRepository.deleteAllByUserId(userId);
         vehicleRepository.flush();
+
+        incomeRepository.deleteAllByUserId(userId);
+        incomeRepository.flush();
 
         userRepository.delete(user);
     }

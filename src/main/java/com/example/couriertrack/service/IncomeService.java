@@ -9,6 +9,7 @@ import com.example.couriertrack.exception.BadRequestException;
 import com.example.couriertrack.exception.ResourceNotFoundException;
 import com.example.couriertrack.mapper.IncomeMapper;
 import com.example.couriertrack.repository.IncomeRepository;
+import com.example.couriertrack.enums.IncomeType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -90,7 +91,10 @@ public class IncomeService {
         User user = userService.findUserById(userId);
 
         Platform platform = platformService
-                .findActivePlatformById(request.getPlatformId());
+                .findActiveUserPlatform(
+                        request.getPlatformId(),
+                        userId
+                );
 
         Income income = incomeMapper.toEntity(
                 request,
@@ -121,8 +125,9 @@ public class IncomeService {
 
         } else {
 
-            platform = platformService.findActivePlatformById(
-                    request.getPlatformId()
+            platform = platformService.findActiveUserPlatform(
+                    request.getPlatformId(),
+                    userId
             );
         }
 
@@ -157,5 +162,17 @@ public class IncomeService {
                                 "Income not found"
                         )
                 );
+    }
+
+    public List<IncomeResponse> getIncomesByType(
+            Long userId,
+            IncomeType type
+    ) {
+
+        return incomeRepository
+                .findAllByUserIdAndType(userId, type)
+                .stream()
+                .map(incomeMapper::toResponse)
+                .toList();
     }
 }

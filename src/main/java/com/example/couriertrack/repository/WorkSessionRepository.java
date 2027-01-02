@@ -32,4 +32,6 @@ public interface WorkSessionRepository extends JpaRepository<WorkSession, Long> 
             LocalDateTime startTime,
             LocalDateTime endTime
     );
+
+    void deleteAllByUserId(Long userId);
 }

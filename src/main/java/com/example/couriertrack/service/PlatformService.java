@@ -147,4 +147,28 @@ public class PlatformService {
                 userPlatformRepository.save(userPlatform)
         );
     }
+
+    public Platform findActiveUserPlatform(
+            Long platformId,
+            Long userId
+    ) {
+
+        Platform platform = findActivePlatformById(platformId);
+
+        UserPlatform userPlatform = userPlatformRepository
+                .findByUserIdAndPlatformId(userId, platformId)
+                .orElseThrow(() ->
+                        new BadRequestException(
+                                "Platform is not associated with your account"
+                        )
+                );
+
+        if (!userPlatform.isActive()) {
+            throw new BadRequestException(
+                    "Your platform is inactive"
+            );
+        }
+
+        return platform;
+    }
 }
