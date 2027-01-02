@@ -14,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import com.example.couriertrack.dto.user.DeleteAccountRequest;
 import com.example.couriertrack.repository.EmailVerificationTokenRepository;
 import com.example.couriertrack.repository.UserPlatformRepository;
+import com.example.couriertrack.repository.VehicleRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,6 +32,7 @@ public class UserService {
     private final RefreshTokenRepository refreshTokenRepository;
     private final EmailVerificationTokenRepository emailVerificationTokenRepository;
     private final UserPlatformRepository userPlatformRepository;
+    private final VehicleRepository vehicleRepository;
 
     public User findUserById(Long id) {
 
@@ -178,6 +180,9 @@ public class UserService {
 
         userPlatformRepository.deleteAllByUserId(userId);
         userPlatformRepository.flush();
+
+        vehicleRepository.deleteAllByUserId(userId);
+        vehicleRepository.flush();
 
         userRepository.delete(user);
     }
