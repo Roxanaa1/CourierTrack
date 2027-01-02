@@ -23,6 +23,4 @@ public class StatisticsRequest {
     @Positive
     private Long platformId;
 
-    @Positive
-    private Long vehicleId;
 }
