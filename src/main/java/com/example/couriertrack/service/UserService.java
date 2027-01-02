@@ -13,6 +13,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import java.nio.charset.StandardCharsets;
 import com.example.couriertrack.dto.user.DeleteAccountRequest;
 import com.example.couriertrack.repository.EmailVerificationTokenRepository;
+import com.example.couriertrack.repository.UserPlatformRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,6 +30,7 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final RefreshTokenRepository refreshTokenRepository;
     private final EmailVerificationTokenRepository emailVerificationTokenRepository;
+    private final UserPlatformRepository userPlatformRepository;
 
     public User findUserById(Long id) {
 
@@ -173,6 +175,9 @@ public class UserService {
 
         emailVerificationTokenRepository.deleteByUserId(userId);
         emailVerificationTokenRepository.flush();
+
+        userPlatformRepository.deleteAllByUserId(userId);
+        userPlatformRepository.flush();
 
         userRepository.delete(user);
     }
